@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Plan" ADD COLUMN     "targetCalories" INTEGER,
+ADD COLUMN     "macroTargets" JSONB,
+ADD COLUMN     "generatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;

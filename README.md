@@ -39,3 +39,22 @@ netlify dev
 ```
 
 If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
+
+## Database Setup
+
+This project uses Prisma with PostgreSQL.
+
+1. Set the `DATABASE_URL` environment variable in your `.env` file (locally) or Netlify site settings.
+   ```
+   DATABASE_URL="postgresql://user:password@localhost:5432/mydb?schema=public"
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run migrations to setup the database schema:
+   ```bash
+   npx prisma migrate dev
+   ```
