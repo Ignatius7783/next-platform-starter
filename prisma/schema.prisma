@@ -42,6 +42,9 @@ model Plan {
   weekStart           DateTime
   workout             Json
   diet                Json
+  targetCalories      Int?
+  macroTargets        Json?
+  generatedAt         DateTime @default(now())
   progressCheckpoints Json?
   isActive            Boolean  @default(true)
 

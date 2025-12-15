@@ -16,32 +16,38 @@ async function main() {
       password: 'hashedpassword123',
       profile: {
         create: {
-            age: 30,
-            height: 180,
-            weight: 75,
-            gender: 'Male',
-            unitSystem: 'METRIC',
-            goal: 'GAIN_MUSCLE',
-            frequency: 4
+          age: 30,
+          height: 180,
+          weight: 75,
+          gender: 'Male',
+          unitSystem: 'METRIC',
+          goal: 'GAIN_MUSCLE',
+          frequency: 4
         }
       },
       plans: {
         create: {
-            weekStart: new Date(),
-            workout: {
-                monday: [{ exercise: 'Squat', sets: 3, reps: 10 }],
-                wednesday: [{ exercise: 'Bench Press', sets: 3, reps: 10 }],
-                friday: [{ exercise: 'Deadlift', sets: 3, reps: 5 }]
-            },
-            diet: {
-                targetCalories: 2500,
-                macros: { protein: 200, carbs: 300, fats: 80 }
-            }
+          weekStart: new Date(),
+          generatedAt: new Date(),
+          targetCalories: 2500,
+          macroTargets: {
+            calories: 2500,
+            proteinG: 160,
+            carbsG: 320,
+            fatG: 75,
+            bmr: 1700,
+            tdee: 2300,
+            activityMultiplier: 1.55,
+            phase: 'bulk'
+          },
+          workout: { days: [] },
+          diet: { days: [] }
         }
       }
-    },
+    }
   })
-  console.log({ user })
+
+  console.log({ userId: user.id })
 }
 
 main()
